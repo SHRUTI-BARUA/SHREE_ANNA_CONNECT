@@ -122,9 +122,4 @@ We welcome contributions to the Shree Anna ecosystem! Whether it's adding new mi
 5. Open a Pull Request
 
 ---
-
-## 📄 License
-Distributed under the MIT License. See `LICENSE` for more information.
-
----
 *Built with ❤️ for the Indian Millet Farmers.*
