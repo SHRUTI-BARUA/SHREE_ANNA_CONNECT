@@ -1,0 +1,204 @@
+/* src/index.css */
+
+/* 1. Import GoI-style fonts: Noto Sans + Devanagari */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* SHREE ANNA THEME PALETTE (Converted to HSL) */
+    --shree-rust: 20 70% 44%;
+    --shree-gold: 40 65% 51%;
+    --shree-green: 98 50% 32%;
+    --shree-brown: 14 23% 29%;
+    --shree-cream: 39 33% 98%;
+    --shree-text: 218 23% 23%;
+
+    /* BASE COLORS */
+    --background: var(--shree-cream);
+    --foreground: var(--shree-text);
+
+    --card: 0 0% 100%;
+    --card-foreground: var(--shree-text);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--shree-text);
+
+    --primary: var(--shree-green);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--shree-gold);
+    --secondary-foreground: var(--shree-brown);
+
+    --muted: 40 20% 94%;
+    --muted-foreground: 218 10% 45%;
+
+    --accent: var(--shree-rust);
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 20% 90%;
+    --input: 40 20% 90%;
+    --ring: var(--shree-rust);
+
+    --radius: 0.75rem;
+
+    /* Legacy brand colors */
+    --brand-orange: 38 92% 50%;
+    --brand-green: 160 84% 39%;
+    --brand-green-dark: 160 84% 30%;
+    --brand-blue: 217 91% 60%;
+    --brand-purple: 271 81% 56%;
+
+    /* Gradients */
+    --gradient-orange-green: linear-gradient(
+      135deg,
+      hsl(var(--shree-rust)),
+      hsl(var(--shree-green))
+    );
+    --gradient-header: linear-gradient(
+      90deg,
+      hsl(var(--shree-rust)),
+      hsl(var(--shree-green))
+    );
+
+    /* Sidebar */
+    --sidebar-background: var(--shree-cream);
+    --sidebar-foreground: var(--shree-text);
+    --sidebar-primary: var(--shree-green);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 20% 94%;
+    --sidebar-accent-foreground: var(--shree-rust);
+    --sidebar-border: 40 20% 90%;
+    --sidebar-ring: var(--shree-rust);
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Global box-sizing only (no global border!) */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Body: GoI-style Noto Sans everywhere */
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', system-ui, -apple-system,
+      BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+  }
+
+  /* Headings: same font, just bolder (no Playfair) */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: hsl(var(--shree-brown));
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', system-ui, -apple-system,
+      BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  /* Small utility fallbacks used in markup */
+  .text-muted-foreground {
+    color: hsl(var(--muted-foreground));
+  }
+
+  .bg-muted {
+    background-color: hsl(var(--muted));
+  }
+}
+
+/* Animations */
+@keyframes slide-up {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out;
+}
